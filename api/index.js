@@ -11,12 +11,13 @@ let tasks = [
 ];
 let nextId = 3;
 
-// All your app.get, app.post, app.put routes remain exactly the same
-app.get('/api/tasks', (req, res) => {
+// CORRECTED: The path is now just '/tasks'
+app.get('/tasks', (req, res) => {
     res.json(tasks);
 });
 
-app.post('/api/tasks', (req, res) => {
+// CORRECTED: The path is now just '/tasks'
+app.post('/tasks', (req, res) => {
     const newTask = {
         id: nextId++,
         text: req.body.text,
@@ -26,7 +27,8 @@ app.post('/api/tasks', (req, res) => {
     res.status(201).json(newTask);
 });
 
-app.put('/api/tasks/:id/complete', (req, res) => {
+// CORRECTED: The path is now just '/tasks/:id/complete'
+app.put('/tasks/:id/complete', (req, res) => {
     const taskId = parseInt(req.params.id);
     const task = tasks.find(t => t.id === taskId);
     if (task) {
@@ -37,5 +39,4 @@ app.put('/api/tasks/:id/complete', (req, res) => {
     }
 });
 
-// IMPORTANT: Export the app instance
 module.exports = app;
