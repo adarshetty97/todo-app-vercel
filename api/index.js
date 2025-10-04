@@ -25,7 +25,7 @@ app.post('/tasks', (req, res) => {
     };
     tasks.push(newTask);
     res.status(201).json(newTask);
-});
+});  
 
 // CORRECTED: The path is now just '/tasks/:id/complete'
 app.put('/tasks/:id/complete', (req, res) => {
